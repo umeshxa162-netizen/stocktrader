@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — StockPulse</title>
+<link rel="stylesheet" href="css/style.css" />
+<!-- Chart.js for the line + pie charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body class="dash-body">
+
+<div class="bg-field"></div>
+
+<!-- ============================= TOP NAV ============================= -->
+<header class="navbar">
+  <a href="index.html" class="brand"><span class="brand-mark"></span> StockPulse</a>
+
+  <div class="search-wrap" style="flex:1; max-width:480px;">
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" id="stockSearch" placeholder="Search stocks e.g. TCS, Infosys, Reliance..." autocomplete="off" />
+    </div>
+    <div class="search-results hidden" id="searchResults"></div>
+  </div>
+
+  <div class="nav-actions">
+    <span class="wallet-pill" id="walletPill">₹0.00</span>
+    <button class="avatar" id="userAvatar" title="Account">U</button>
+  </div>
+</header>
+
+<!-- ============================= HEADER / GREETING ============================= -->
+<section class="dash-header">
+  <h1 class="greet" id="greetText">Welcome back</h1>
+  <p class="greet-sub">Here's how the market is moving today.</p>
+</section>
+
+<!-- ============================= MARKET PULSE BUBBLES ============================= -->
+<section class="ticker-strip">
+  <h2>Market pulse</h2>
+  <div class="bubble-row" id="bubbleRow">
+    <!-- bubbles injected by dashboard.js, click to load that stock -->
+  </div>
+</section>
+
+<!-- ============================= MAIN CONTENT ============================= -->
+<section class="dash-main">
+
+  <!-- LEFT: selected stock + tabs -->
+  <div>
+    <div class="stock-card">
+      <div class="stock-head">
+        <div>
+          <h1 id="stockName">Tata Consultancy Services</h1>
+          <span class="sym" id="stockSymbol">TCS · NSE</span>
+        </div>
+        <div class="price-block">
+          <div class="price mono" id="stockPrice">₹0.00</div>
+          <div class="chg mono" id="stockChange">+0.00%</div>
+        </div>
+      </div>
+
+      <div class="trade-actions">
+        <input type="number" class="qty-input" id="qtyInput" value="1" min="1" />
+        <button class="btn btn-buy btn-sm" id="buyBtn">Buy</button>
+        <button class="btn btn-sell btn-sm" id="sellBtn">Sell</button>
+      </div>
+
+      <!-- Google-style underline tabs -->
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="overview" role="tab">Overview</button>
+        <button class="tab-btn" data-tab="news" role="tab">News</button>
+        <button class="tab-btn" data-tab="videos" role="tab">Videos</button>
+        <button class="tab-btn" data-tab="analysis" role="tab">Analysis</button>
+        <button class="tab-btn" data-tab="about" role="tab">About Company</button>
+      </div>
+
+      <div class="tab-panels">
+
+        <!-- OVERVIEW -->
+        <div class="tab-panel active" id="panel-overview">
+          <div class="chart-box">
+            <canvas id="priceChart" height="110"></canvas>
+          </div>
+        </div>
+
+        <!-- NEWS -->
+        <div class="tab-panel" id="panel-news">
+          <div class="news-grid" id="newsGrid">
+            <div class="skeleton" style="height:210px;"></div>
+            <div class="skeleton" style="height:210px;"></div>
+          </div>
+        </div>
+
+        <!-- VIDEOS -->
+        <div class="tab-panel" id="panel-videos">
+          <div class="video-grid" id="videoGrid">
+            <div class="skeleton" style="height:200px;"></div>
+            <div class="skeleton" style="height:200px;"></div>
+          </div>
+        </div>
+
+        <!-- ANALYSIS -->
+        <div class="tab-panel" id="panel-analysis">
+          <div id="analysisContent">
+            <div class="skeleton" style="height:120px;"></div>
+          </div>
+        </div>
+
+        <!-- ABOUT -->
+        <div class="tab-panel" id="panel-about">
+          <div id="aboutContent">
+            <div class="skeleton" style="height:160px;"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: portfolio sidebar -->
+  <div>
+    <div class="side-card">
+      <h3>Portfolio distribution</h3>
+      <canvas id="portfolioChart" height="200"></canvas>
+    </div>
+    <div class="side-card">
+      <h3>Your holdings</h3>
+      <div id="holdingsList">
+        <div class="empty-state">No holdings yet — buy your first stock!</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

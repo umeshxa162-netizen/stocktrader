@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StockPulse — Grow Your Wealth</title>
+<link rel="stylesheet" href="css/style.css" />
+
+<!--
+  GOOGLE IDENTITY SERVICES SCRIPT
+  This is Google's official library for "Sign in with Google".
+  It reads the data-client_id from the div below to know which
+  Google Cloud project to authenticate against.
+-->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<div class="bg-field"></div>
+
+<!-- ============================= NAVBAR ============================= -->
+<header class="navbar">
+  <div class="brand"><span class="brand-mark"></span> StockPulse</div>
+  <div class="nav-actions">
+    <button class="btn btn-ghost btn-sm" id="openLoginBtn">Log in</button>
+    <button class="btn btn-primary btn-sm" id="openSignupBtn">Get started</button>
+  </div>
+</header>
+
+<!-- ============================= HERO ============================= -->
+<section class="hero">
+  <div>
+    <div class="eyebrow"><span class="dot"></span> Live market pulse</div>
+    <h1>Grow Your<br /><span class="accent-word">Wealth</span></h1>
+    <p class="lead">
+      A cleaner way to track, analyze and trade stocks — real-time bubbles,
+      AI-style analysis, and news, all in one calm dashboard.
+    </p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" id="heroCta">Start investing free</button>
+      <button class="btn btn-ghost" id="heroLogin">I already have an account</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>50+</b><span>Stocks tracked</span></div>
+      <div class="stat"><b>₹10L</b><span>Demo cash to start</span></div>
+      <div class="stat"><b>0%</b><span>Brokerage on demo trades</span></div>
+    </div>
+  </div>
+
+  <!-- Signature element: Market Pulse bubble cluster -->
+  <div class="pulse-wrap" id="pulseWrap">
+    <div class="pulse-ring"></div>
+    <!-- bubbles are injected by landing.js -->
+  </div>
+</section>
+
+<!-- ============================= FEATURES ============================= -->
+<section class="features">
+  <div class="feature-card">
+    <div class="f-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17L9 11L13 15L21 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h3>Live-style charts</h3>
+    <p>Price trend and portfolio charts built with Chart.js, updating as you trade.</p>
+  </div>
+  <div class="feature-card">
+    <div class="f-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <h3>AI-style analysis</h3>
+    <p>Instant bullish / bearish reads generated for every stock you look at.</p>
+  </div>
+  <div class="feature-card">
+    <div class="f-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="2"/><path d="M8 12H16M8 8H16M8 16H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <h3>News &amp; videos, together</h3>
+    <p>Every stock page pairs headlines with explainer videos, no extra tabs.</p>
+  </div>
+</section>
+
+<!-- ============================= LOGIN / SIGNUP MODAL ============================= -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-card">
+    <button class="modal-close" id="closeModalBtn" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <h2 id="modalTitle">Welcome back</h2>
+    <p class="sub" id="modalSub">Log in to keep growing your wealth.</p>
+
+    <div class="form-error" id="formError"></div>
+
+    <!-- Google Sign-In button renders here via Google Identity Services -->
+    <div id="g_id_signin_container"></div>
+
+    <!-- Fallback plain "Login with Google" button (shown if GIS script hasn't
+         finished loading yet, or if you haven't set a Client ID). Clicking
+         it triggers the same Google popup flow. -->
+    <button class="btn btn-google btn-block" id="googleFallbackBtn">
+      <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.9 32.7 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6 29.5 4 24 4c-7.5 0-14 4.1-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5.3 0 10.2-2 13.8-5.3l-6.4-5.4C29.4 34.9 26.8 36 24 36c-5.3 0-9.8-3.3-11.4-8l-6.6 5.1C9.9 39.8 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1 2.9-3.1 5.3-5.9 6.8l6.4 5.4C39.6 37.1 44 31.2 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
+      Continue with Google
+    </button>
+
+    <div class="divider">or</div>
+
+    <form id="authForm">
+      <div class="field hidden" id="nameField">
+        <label for="nameInput">Full name</label>
+        <input type="text" id="nameInput" placeholder="Ada Lovelace" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="emailInput">Email</label>
+        <input type="email" id="emailInput" placeholder="you@example.com" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="passwordInput">Password</label>
+        <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="current-password" required minlength="4" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Log in</button>
+    </form>
+
+    <div class="modal-switch">
+      <span id="switchPrompt">Don't have an account?</span>
+      <button id="switchModeBtn">Sign up</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/landing.js"></script>
+</body>
+</html>
