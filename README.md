@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # StockPulse — Full-Stack Stock Trading Web App
 
 A production-style fintech demo: a landing page ("Grow Your Wealth"), Google +
@@ -140,3 +141,7 @@ This is a learning/demo project, not a real brokerage:
   production use, verify it with `google-auth-library`'s `verifyIdToken`.
 - Trading is simulated with demo cash only; no real brokerage or payment
   integration is included.
+=======
+# stocktrader
+A full-stack stock trading web app (Node.js + Express) with Google &amp; email login, a Groww-style dashboard with News/Videos/Analysis tabs, animated Nifty-50-style market bubbles, Chart.js price &amp; portfolio charts, and simulated buy/sell trading with demo cash.
+>>>>>>> cc88730f24903ac515dff0ab11c753399e72155a
